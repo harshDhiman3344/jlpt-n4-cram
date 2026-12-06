@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#0f1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>JLPT N4 — One-Night Cram Handbook & Flashcards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-flag" aria-hidden="true">🇯🇵</span>
+        <div>
+          <h1>JLPT N4 One-Night Cram</h1>
+          <p class="subtitle">Furigana · Audio Pronunciations · Flashcards · Mock Test</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="toggle-pill" title="Show or hide furigana readings above kanji">
+          <input type="checkbox" id="furiganaToggle" checked />
+          <span>ふりがな Furigana</span>
+        </label>
+        <label class="toggle-pill" title="Show or hide romaji pronunciation">
+          <input type="checkbox" id="romajiToggle" checked />
+          <span>Romaji</span>
+        </label>
+        <button class="btn-icon" id="themeToggle" title="Toggle Dark / Light mode" aria-label="Toggle theme">☀️</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Study Sections">
+      <button class="tab-btn active" data-tab="overview">📋 Overview & Checklist</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Flashcards</button>
+      <button class="tab-btn" data-tab="grammar">📘 Grammar & Traps</button>
+      <button class="tab-btn" data-tab="keigo">🙇 Keigo & Listening</button>
+      <button class="tab-btn" data-tab="vocab">🈶 Kanji & Vocab</button>
+      <button class="tab-btn" data-tab="reading">📖 Reading & ★ Order</button>
+      <button class="tab-btn" data-tab="mock">📝 Mock Test (10 Qs)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW & CHECKLIST -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="hero-card">
+        <div>
+          <span class="badge badge-urgent">EXAM TOMORROW — HIGH-YIELD CRAM MODE</span>
+          <h2>JLPT N4 Survival Blueprint</h2>
+          <p>Don't try to memorise individual kanji strokes tonight. Read words aloud using the <strong>🔊 Speak</strong> button, drill traps in <strong>Flashcards</strong>, nail the grammar pairs, and pass the <strong>10-question Mock Test</strong>.</p>
+        </div>
+        <div class="score-grid">
+          <div class="stat-box">
+            <span class="stat-num">180</span>
+            <span class="stat-label">Total Score</span>
+          </div>
+          <div class="stat-box highlight">
+            <span class="stat-num">90</span>
+            <span class="stat-label">Pass Mark (50%)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">38/120</span>
+            <span class="stat-label">Lang + Reading Min</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">19/60</span>
+            <span class="stat-label">Listening Min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>⏱️ Exam Sections & Timings</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Section</th><th>Time</th><th>Scoring Category</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><ruby>文字<rt>もじ</rt></ruby>・<ruby>語彙<rt>ごい</rt></ruby> (Vocab)</td>
+                <td><strong>25 min</strong></td>
+                <td>Language Knowledge</td>
+              </tr>
+              <tr>
+                <td><ruby>文法<rt>ぶんぽう</rt></ruby>・<ruby>読解<rt>どっかい</rt></ruby> (Grammar + Reading)</td>
+                <td><strong>55 min</strong></td>
+                <td>Language Knowledge + Reading</td>
+              </tr>
+              <tr>
+                <td><ruby>聴解<rt>ちょうかい</rt></ruby> (Listening)</td>
+                <td><strong>~35 min</strong></td>
+                <td>Listening</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>Listening Golden Rule:</strong> Don't let a missed listening question ruin the next one. Once the audio moves on, move on immediately!
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>✅ Last-Night Revision Checklist</h3>
+            <span id="checklistProgressText" class="badge">0 / 14</span>
+          </div>
+          <div class="progress-track">
+            <div id="checklistProgressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div id="checklistContainer" class="checklist-grid"></div>
+          <div class="checklist-actions">
+            <button class="btn-secondary btn-sm" id="resetChecklistBtn">Reset Progress</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🗂️ Exam Question Breakdown (Mondai)</h3>
+        <div class="grid-3" id="examFormatGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="flashcard-toolbar card">
+        <div class="toolbar-row">
+          <div class="control-group">
+            <label for="fcDeckSelect"><strong>Deck:</strong></label>
+            <select id="fcDeckSelect"></select>
+            <label for="fcSortSelect"><strong>Sort:</strong></label>
+            <select id="fcSortSelect">
+              <option value="high_value" selected>🔥 Highest Value First</option>
+              <option value="default">Default Order</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="toggle-pill small">
+              <input type="checkbox" id="fcCriticalOnly" />
+              <span>🔥 Critical Traps Only</span>
+            </label>
+            <label class="toggle-pill small">
+              <input type="checkbox" id="fcNeedReviewOnly" />
+              <span>Review Unmastered Only</span>
+            </label>
+          </div>
+          <div class="toolbar-buttons">
+            <button class="btn-secondary btn-sm" id="fcShuffleBtn">🔀 Shuffle</button>
+            <button class="btn-secondary btn-sm" id="fcResetMasteryBtn">↺ Reset Deck</button>
+          </div>
+        </div>
+        <div class="fc-stats-row">
+          <span id="fcCounter">Card 1 / 1</span>
+          <span id="fcMasteredCount" class="badge badge-success">Mastered: 0</span>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard" id="flashcardEl" tabindex="0" role="button" aria-label="Flashcard - click or press Space to flip">
+          <div class="flashcard-face flashcard-front">
+            <div class="fc-top-left">
+              <span class="fc-category-tag" id="fcCategory">Category</span>
+              <span class="badge" id="fcPriorityFront"></span>
+            </div>
+            <div class="fc-japanese" id="fcFrontJapanese"></div>
+            <div class="fc-hint">Click card or press <kbd>Space</kbd> to flip</div>
+            <button class="speak-btn fc-speak-btn" id="fcSpeakFront" type="button" title="Listen to pronunciation">🔊 Pronounce</button>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="fc-top-left">
+              <span class="fc-category-tag" id="fcBackCategory">Category</span>
+              <span class="badge" id="fcPriorityBack"></span>
+            </div>
+            <div class="fc-reading" id="fcBackReading"></div>
+            <div class="fc-romaji" id="fcBackRomaji"></div>
+            <div class="fc-meaning" id="fcBackMeaning"></div>
+            <div class="fc-note" id="fcBackNote"></div>
+            <button class="speak-btn fc-speak-btn" id="fcSpeakBack" type="button" title="Listen to pronunciation">🔊 Pronounce</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <button class="btn-secondary" id="fcPrevBtn">← Prev</button>
+        <button class="btn-danger" id="fcAgainBtn">↻ Still Learning (1)</button>
+        <button class="btn-success" id="fcKnownBtn">✓ Got It! (2)</button>
+        <button class="btn-secondary" id="fcNextBtn">Next →</button>
+      </div>
+      <p class="keyboard-hint">Shortcuts: <kbd>Space</kbd> Flip · <kbd>S</kbd> Speak · <kbd>1</kbd> Still Learning · <kbd>2</kbd> Got It · <kbd>←</kbd>/<kbd>→</kbd> Navigate</p>
+    </section>
+
+    <!-- TAB 3: GRAMMAR & TRAPS -->
+    <section id="tab-grammar" class="tab-panel">
+      <div class="section-intro card">
+        <div class="card-header-row" style="flex-wrap:wrap; gap:10px">
+          <h2 style="margin:0">📘 Core & Additional N4 Grammar</h2>
+          <div class="control-group">
+            <select id="grammarSortSelect" aria-label="Sort grammar sections">
+              <option value="high_value">🔥 Highest Exam Value First</option>
+              <option value="default">Default Order (1 → 10)</option>
+            </select>
+            <label class="toggle-pill small">
+              <input type="checkbox" id="grammarCriticalOnly" />
+              <span>🔥 Critical Traps Only</span>
+            </label>
+          </div>
+        </div>
+        <p>Focus on <strong>who receives the benefit</strong>, <strong>transitive vs intransitive</strong>, <strong>appearance vs hearsay</strong>, and <strong>deciding vs being decided</strong>. Click <strong>🔊</strong> on any Japanese sentence to hear its pronunciation.</p>
+        <div class="pill-nav" id="grammarQuickNav"></div>
+      </div>
+      <div id="grammarContent"></div>
+    </section>
+
+    <!-- TAB 4: KEIGO & LISTENING -->
+    <section id="tab-keigo" class="tab-panel">
+      <div id="keigoListeningContent"></div>
+    </section>
+
+    <!-- TAB 5: KANJI & VOCAB -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="card vocab-toolbar">
+        <div class="toolbar-row">
+          <div class="control-group search-group">
+            <input type="search" id="vocabSearch" placeholder="Search Japanese, hiragana, romaji, or English..." />
+          </div>
+          <div class="control-group">
+            <select id="vocabCategoryFilter">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="vocabSortSelect" aria-label="Sort vocabulary">
+              <option value="high_value" selected>🔥 Highest Value First</option>
+              <option value="default">Default (By Category)</option>
+              <option value="kana">あ → ん Pronunciation</option>
+              <option value="en">A → Z Meaning</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="toggle-pill small">
+              <input type="checkbox" id="vocabCriticalOnly" />
+              <span>🔥 Critical Only</span>
+            </label>
+            <label class="toggle-pill small">
+              <input type="checkbox" id="hideMeaningToggle" />
+              <span>🙈 Self-Test Meanings</span>
+            </label>
+            <label class="toggle-pill small">
+              <input type="checkbox" id="hideReadingToggle" />
+              <span>🙈 Self-Test Readings</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div id="vocabTablesContainer"></div>
+    </section>
+
+    <!-- TAB 6: READING & STAR ORDERING -->
+    <section id="tab-reading" class="tab-panel">
+      <div id="readingContent"></div>
+    </section>
+
+    <!-- TAB 7: MOCK TEST -->
+    <section id="tab-mock" class="tab-panel">
+      <div class="card mock-header">
+        <div>
+          <h2>📝 Final N4 Grammar Mock Test (10 Questions)</h2>
+          <p>Test everything you just studied. Instant explanations for every question.</p>
+        </div>
+        <div class="mock-score-pill" id="mockScoreDisplay">0 / 10 Answered</div>
+      </div>
+      <div id="mockQuizContainer"></div>
+      <div class="mock-actions card">
+        <button class="btn-primary" id="submitMockBtn">Submit & Grade All Answers</button>
+        <button class="btn-secondary" id="resetMockBtn">Reset Quiz</button>
+        <div id="mockResultBanner" class="mock-result hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><ruby>明日<rt>あした</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>、<ruby>頑張<rt>がんば</rt></ruby>って！ Good luck with your JLPT N4 tomorrow! 🇯🇵</p>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script src="grammar-data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
