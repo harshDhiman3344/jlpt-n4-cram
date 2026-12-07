@@ -1,0 +1,9 @@
+{
+  "name": "JLPT N4 One-Night Cram",
+  "short_name": "JLPT N4",
+  "description": "Mobile-first JLPT N4 revision handbook, furigana flashcards, audio pronunciation, and mock test.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117"
+}
